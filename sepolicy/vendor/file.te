@@ -14,6 +14,9 @@ type vendor_elliptic_device, dev_type;
 # Power
 type vendor_touchfeature_device, dev_type;
 
+# Touchscreen
+type vendor_sysfs_touch, fs_type, sysfs_type;
+
 # Triggers
 type vendor_gamekey_device, dev_type;
 
