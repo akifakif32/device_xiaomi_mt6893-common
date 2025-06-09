@@ -360,7 +360,7 @@ vendor/etc/init/android.hardware.media.c2-mediatek.rc|1ffe1a49a2c75669610e620b3c
 vendor/etc/init/v3avpud.rc|d2491fc3d9ced134b8a79dac47c1ee50d04ad892
 vendor/etc/seccomp_policy/android.hardware.media.c2@1.2-extended-seccomp-policy|880d724985614626dfd3bc64f2bde1b32e9b5268
 vendor/etc/seccomp_policy/android.hardware.media.c2@1.2-mediatek-seccomp-policy|cd921bca315b72af91703978dd0d536325f1278a
-vendor/lib/libvcodec_oal.so|db95450ca8995bf243b397d4cbb81714fe92785a
+vendor/lib/libvcodec_oal.so|db95450ca8995bf243b397d4cbb81714fe92785a|43f4da7d0a206808796879b7a48209108e788298
 vendor/lib/libvcodec_utility_v3a.so|fc3caa19161a1c644a9a07b9287c567f1b18afe0
 vendor/lib/libvcodecdrv_header_stub.so|ba1b90fb0cd8ec3fe8b533d9127b638096f56138
 vendor/lib/libvcodecdrv_v3a.so|d4792059a7691140096c5f292a0edcbadc0af955
