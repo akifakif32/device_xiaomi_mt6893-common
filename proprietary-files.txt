@@ -674,6 +674,7 @@ vendor/firmware/aw8697_haptic.bin
 # Wi-Fi
 vendor/etc/wifi/passpointProfile.conf
 vendor/firmware/wifi.cfg
+vendor/lib64/libwpa_client.so
 
 # Wi-fi (firmware) - from tecno
 vendor/firmware/WIFI_RAM_CODE_soc3_0_1a_1.bin|ff309e034b5793b67b6d90915a3d06e0af47fd1f
