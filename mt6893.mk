@@ -295,6 +295,7 @@ PRODUCT_SOONG_NAMESPACES += \
     hardware/mediatek \
     hardware/mediatek/libmtkperf_client \
     hardware/mediatek/libaedv \
+    hardware/mediatek/wlan/wifi_hal \
     hardware/xiaomi
 
 # Shipping API level
@@ -334,8 +335,9 @@ $(call soong_config_set_bool,mediatek_wifi_hal,use_pre_u_qpr2_struct,true)
 PRODUCT_PACKAGES += \
     android.hardware.wifi-service \
     hostapd \
-    libwifi-hal-wrapper \
+    libwifi-hal-mediatek \
     wpa_supplicant \
+    wpa_supplicant.conf \
     wlan_assistant
 
 PRODUCT_COPY_FILES += \
