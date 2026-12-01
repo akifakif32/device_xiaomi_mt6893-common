@@ -132,7 +132,9 @@ blob_fixups: blob_fixups_user_type = {
                               b'\x10\x00\x00\xb0\x11\x6e\x46\xf9\x10\x62\x33\x91\x20\x02\x1f\xd6'
                               b'\x2a\x81\x5f\xf8\x35\x81\x1f\xf8\x5f\x01\x15\xeb\x41\xff\xfa\x54'
                               b'\xe8\xaf\x43\xb9\x1f\x01\x15\x72\xe1\xfe\xfa\x54\x08\x05\x00\x12'
-                              b'\x1f\x09\x00\x71\x81\xfe\xfa\x54\xfb\x03\x1f\x2a\x5a\xd7\xff\x17'),
+                              b'\x1f\x09\x00\x71\x81\xfe\xfa\x54\xfb\x03\x1f\x2a\x5a\xd7\xff\x17')
+        .sig_replace('f3 03 00 aa e8 07 00 f9 e8 22 00 94', 'f3 03 00 aa e8 07 00 f9 1f 20 03 d5')
+        .sig_replace('f8 5f 42 a9 fa 67 41 a9 fd 7b c5 a8 58 22 00 14', 'f8 5f 42 a9 fa 67 41 a9 fd 7b c5 a8 c0 03 5f d6'),
 
     'vendor/lib64/libdpframework-v35.so': blob_fixup()
         .replace_needed('libaiselector.so', 'libaiselector-v35.so'),
