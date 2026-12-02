@@ -151,10 +151,6 @@ on boot
     chown system radio /dev/ttyGS3
     chmod 0660 /dev/ttyGS3
 
-    # for UAC MAX dpidle time
-    write /sys/module/xhci_hcd/parameters/dpidle_fs_max 0
-    write /sys/module/xhci_hcd/parameters/dpidle_hs_max 0
-
     # for usb otg sdcard hot plug detection
     write /sys/module/block/parameters/events_dfl_poll_msecs 1000
 
