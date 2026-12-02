@@ -180,6 +180,10 @@ on post-fs-data
     chmod 0771 /data/vendor/camera
     #XIAOMI: Create camera directory for calibration file --end
 
+    # Panel color calibration: the display driver reads display_calib.mcr from persist
+    mkdir /mnt/vendor/persist/display 0770 system system
+    write /sys/class/mi_display/disp-DSI-0/calib 1
+
     #Create Camera Dip Debug Folder
     mkdir /data/vendor/dipdebug
     chown root system /data/vendor/dipdebug
@@ -966,3 +970,10 @@ on property:vendor.audio.voice.receiver.status=on
 
 on property:vendor.audio.voice.receiver.status=off
     write /sys/class/thermal/thermal_message/voice_receiver_state 10001
+
+# Color modes: natural and boosted use the panel sRGB, saturated the full gamut
+on property:persist.sys.sf.native_mode=0
+    write /sys/class/drm/card0-DSI-1/disp_param 0x300000
+
+on property:persist.sys.sf.native_mode=1
+    write /sys/class/drm/card0-DSI-1/disp_param 0xF00000
