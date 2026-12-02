@@ -193,10 +193,10 @@
     },
     {
       "Name": "DRAMOppMin",
-      "Path": "/proc/perfmgr/boost_ctrl/dram_ctrl/ddr",
+      "Path": "/sys/class/devfreq/mtk-dvfsrc-devfreq/min_freq",
       "Values": [
-        "1",
-        "-1"
+        "3733000000",
+        "0"
       ],
       "ResetOnInit": true
     },
@@ -260,7 +260,7 @@
       "PowerHint": "LAUNCH",
       "Node": "DRAMOppMin",
       "Duration": 2000,
-      "Value": "1"
+      "Value": "3733000000"
     },
     {
       "PowerHint": "EXPENSIVE_RENDERING",
