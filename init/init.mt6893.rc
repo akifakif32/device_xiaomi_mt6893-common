@@ -718,9 +718,6 @@ on boot
     chown system system /sys/class/leds/blue/blink
     # gauge symbolic
     symlink /sys/devices/platform/10026000.pwrap/10026000.pwrap:mt6359p/mt6359p-gauge /dev/gauge
-    symlink /sys/devices/platform/1000d000.pwrap/1000d000.pwrap:main_pmic/mt6357-gauge /dev/gauge
-    symlink /sys/devices/platform/soc/1000d000.pwrap/1000d000.pwrap:main_pmic/mt6359-gauge /dev/gauge
-    symlink /sys/devices/platform/soc/11e01000.i2c/i2c-5/5-0034/11e01000.i2c:mt6375@34:mt6375_gauge /dev/gauge
 
     chmod 0664 /sys/class/leds/led:switch_0/brightness
     chown system system /sys/class/leds/led:switch_0/brightness
