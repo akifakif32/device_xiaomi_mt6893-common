@@ -340,8 +340,6 @@ vendor/etc/init/android.hardware.keymaster@4.0-service.mitee.rc
 vendor/etc/init/microtrust.bp_kmsetkey_ca.rc
 
 # Media
-vendor/bin/vpud
-vendor/etc/init/vpud.rc
 vendor/lib/AV1SecureVdecCA.so
 vendor/lib/AVCSecureVdecCA.so
 vendor/lib/HEVCSecureVdecCA.so
@@ -349,42 +347,44 @@ vendor/lib/VP9SecureVdecCA.so
 vendor/lib/libAVCSecureVencCA.so
 vendor/lib/libion_mtk.so
 vendor/lib/libion_ulit.so
-vendor/lib/libvcodec_oal.so
-vendor/lib/libvcodec_utility.so
-vendor/lib/libvcodecdrv.so
-vendor/lib/libvcodecdrv_header_stub.so
 vendor/lib/libvpu.so
-vendor/lib/libvpud_vcodec.so
 vendor/lib64/libvpu.so
 
 # Media (C2)
-system/lib64/libstagefright_bufferqueue_helper.so:vendor/lib64/libstagefright_bufferqueue_helper-v33.so;FIX_SONAME
-vendor/bin/hw/android.hardware.media.c2@1.2-mediatek-64b;SYMLINK=vendor/bin/hw/android.hardware.media.c2@1.2-mediatek|9cafcc92b89f94107707cd3135748e79424bb61d|ad2aac48ddcd16c284ddb23c67602069e77dea84
-vendor/etc/init/android.hardware.media.c2@1.2-mediatek.rc
-vendor/etc/seccomp_policy/android.hardware.media.c2@1.2-extended-seccomp-policy
-vendor/etc/seccomp_policy/android.hardware.media.c2@1.2-mediatek-seccomp-policy
 vendor/etc/vintf/manifest/manifest_media_c2_V1_1_default.xml:vendor/etc/vintf/manifest/manifest_media_c2_V1_2_default.xml
-vendor/lib64/libcodec2_hidl@1.0.so:vendor/lib64/libcodec2_hidl@1.0-v31.so;FIX_SONAME
-vendor/lib64/libcodec2_hidl@1.1.so:vendor/lib64/libcodec2_hidl@1.1-v31.so;FIX_SONAME
-vendor/lib64/libcodec2_hidl@1.2.so:vendor/lib64/libcodec2_hidl@1.2-v31.so;FIX_SONAME
-vendor/lib64/libcodec2_hidl_plugin.so:vendor/lib64/libcodec2_hidl_plugin-v31.so;FIX_SONAME
-vendor/lib64/libcodec2_mtk_c2store.so|1532f540228912668e13346fa53075fa46088731|738485e0bcdfba1721db7cf00fdbaa601558ab1d
-vendor/lib64/libcodec2_mtk_vdec.so|f673cb93ef300db88cd7040515e184e93028657f|d79da5fb63f6c5bfc8855b80aad3ef09e5a3a303
-vendor/lib64/libcodec2_mtk_venc.so|ed970fcadfdbaf7bb0583ae6b38f79afacf1d103|6c4d8892aa1a4d3637c519c74b9fed3e15a87bb0
-vendor/lib64/libcodec2_soft_common.so:vendor/lib64/libcodec2_soft_common-v31.so;FIX_SONAME
-vendor/lib64/libcodec2_vndk.so:vendor/lib64/libcodec2_vndk-v31.so;FIX_SONAME
-vendor/lib64/libcodec2_vpp_qt_plugin.so|e9b9f42fbad12d71a8590152649280f482bfea28|93ba6dfa246326355420f7e58680fb39273722d9
-vendor/lib64/libcodec2_vpp_rs_plugin.so|76c2396c4448f39d0c5d0a34b61c90b8fa118960|150c8539675aa433e60a5a1c734c32bda60fe1e9
-vendor/lib64/libformatter.so:vendor/lib64/libformatter_mtk.so;FIX_SONAME
-vendor/lib64/libsfplugin_ccodec_utils.so:vendor/lib64/libsfplugin_ccodec_utils-v31.so;FIX_SONAME
-vendor/lib64/libcodec2_soft_mtk_mp3dec.so
-vendor/lib64/libcodec2_soft_mtk_alacdec.so
-vendor/lib64/libcodec2_soft_mtk_apedec.so
-vendor/lib64/libcodec2_soft_mtk_imaadpcmdec.so
-vendor/lib64/libcodec2_soft_mtk_msadpcmdec.so
-vendor/lib64/libmp3dec_mtk.so
-vendor/lib64/libalacdec_mtk.so
-vendor/lib64/libadpcmdec_mtk.so
+
+# Media - from lyriq_g-user 15 V1TLS35.73-60-3-16
+vendor/bin/hw/android.hardware.media.c2-mediatek|1636334d329b9a70d4764012b586492b4ea8a1df
+vendor/bin/v3avpud|8e2d243e850be45dc0be678264a8182a036b8024
+vendor/etc/init/android.hardware.media.c2-mediatek.rc|1ffe1a49a2c75669610e620b3c380f27db5f739a
+vendor/etc/init/v3avpud.rc|d2491fc3d9ced134b8a79dac47c1ee50d04ad892
+vendor/etc/seccomp_policy/android.hardware.media.c2@1.2-extended-seccomp-policy|880d724985614626dfd3bc64f2bde1b32e9b5268
+vendor/etc/seccomp_policy/android.hardware.media.c2@1.2-mediatek-seccomp-policy|cd921bca315b72af91703978dd0d536325f1278a
+vendor/lib/libvcodec_oal.so|db95450ca8995bf243b397d4cbb81714fe92785a
+vendor/lib/libvcodec_utility_v3a.so|fc3caa19161a1c644a9a07b9287c567f1b18afe0
+vendor/lib/libvcodecdrv_header_stub.so|ba1b90fb0cd8ec3fe8b533d9127b638096f56138
+vendor/lib/libvcodecdrv_v3a.so|d4792059a7691140096c5f292a0edcbadc0af955
+vendor/lib/libvpudv3a_vcodec.so|e08d10a549f574cce04acc00e0e0c565209d8919
+vendor/lib64/libaiselector.so:vendor/lib64/libaiselector-v35.so;FIX_SONAME|5f184eadefe4c2eecd6194b37b34826f55640450|9642d07d67e95b7578e0b3df2fe67587bb9a3067
+vendor/lib64/libcodec2_fsr.so|bdec04b87d089d7b850b570d2a3a393a623930c1
+vendor/lib64/libcodec2_mtk_c2store.so|61df28f27a38f626f9cca46e66a50f12ca91e26f
+vendor/lib64/libcodec2_mtk_vdec.so|24ced85a86b28c9d96e1bf6fb18de05167f3cd1f|9537d0da5b385dbb8cb1a8daafca56053bca586e
+vendor/lib64/libcodec2_mtk_venc.so|21b1a71a35e3a570ea60793ad8da4e65b62bab8b|8a0ebf0199e317c3da02658f7406297f8ca7daba
+vendor/lib64/libcodec2_vpp_fa_plugin.so|95f8167dea251e4dce5ce368f268d64cd4d4f33e
+vendor/lib64/libcodec2_vpp_mi_plugin.so|6fadfe4ee841a14a2369201cf2ca912a4e5affcd
+vendor/lib64/libcodec2_vpp_qt_plugin.so|c7a9d9a5a37495c7099fff9bace246715ca3e56d
+vendor/lib64/libcodec2_vpp_rs_plugin.so|20930dd84f625069b40948ae926e34329f27980f
+vendor/lib64/libformatter-mtk.so|baa702de30ead95be1c8ecfa1804cdd3cdec3a25
+vendor/lib64/libpqhdrmetaparser.so|bfea74a35bdc10ae9d597b41566f0b2a35c654a2|91014c48d3f4399a6a1d48e8846b1c2a45553b46
+vendor/lib64/libpqsharememory.so|2fac0c0c030c8642ba4efe35ecb40d1552ba3dce
+vendor/lib64/libpqtuning.so|26bb16624a53ab07f0ae483385c934f6e3857990
+vendor/lib64/libsdrparser.so|172aa96e22dcd6af0b62e14d51d823a1a6ef586a|81d9401a89d59d888493abe8ca7508c5c8fec609
+vendor/lib64/mt6893/libdpframework.so:vendor/lib64/libdpframework-v35.so;FIX_SONAME|9868988befb39275bda4aa56b3ed4041ae57aba9|a93ef64bdfb9a74a4fc5e0295eab902d93a42659
+vendor/lib64/mt6893/libmml.so:vendor/lib64/libmml-v35.so;FIX_SONAME|418ef03bc1841c2d57da92cc709118c73f372975|cdf63e84b015945ac459c783757d1a926751f832
+vendor/lib64/mt6893/libpq_sec.so;SYMLINK=vendor/lib64/libpq_sec.so|e3e2c726a8990c6bed855f221461c138801d2798
+vendor/lib64/mt6893/libpqparamparser.so:vendor/lib64/libpqparamparser-v35.so;FIX_SONAME|7cb220663103d6fc85b0c1df6274ba8d7d85867f|8524ab67e1c8c590b7c26ceaf06f86524c6f871d
+vendor/lib64/vendor.mediatek.hardware.mmagent-V1-ndk.so|30b9364b9425746be83d7ff0b07ef7bf3d541ee7
+vendor/lib64/vendor.mediatek.hardware.pq_aidl-V2-ndk.so|9c4320041eb90deaa7555bd21fa812be324d2aec
 
 # Mlipay
 vendor/bin/mlipayd_isee@1.1

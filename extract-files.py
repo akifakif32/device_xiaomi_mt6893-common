@@ -70,82 +70,11 @@ blob_fixups: blob_fixups_user_type = {
         .replace_needed('libutils.so', 'libutils-v32.so')
         .replace_needed('libtinyxml2.so', 'libtinyxml2-v34.so'),
 
-    'vendor/bin/hw/android.hardware.media.c2@1.2-mediatek-64b': blob_fixup()
-        .replace_needed('libavservices_minijail_vendor.so', 'libavservices_minijail.so')
-        .replace_needed('libcodec2_hidl@1.0.so', 'libcodec2_hidl@1.0-v31.so')
-        .replace_needed('libcodec2_hidl@1.1.so', 'libcodec2_hidl@1.1-v31.so')
-        .replace_needed('libcodec2_hidl@1.2.so', 'libcodec2_hidl@1.2-v31.so')
-        .replace_needed('libcodec2_vndk.so', 'libcodec2_vndk-v31.so')
-        .add_needed('libbase_shim.so'),
-
-    'vendor/lib64/libcodec2_hidl@1.0-v31.so': blob_fixup()
-        .replace_needed('libstagefright_bufferqueue_helper.so', 'libstagefright_bufferqueue_helper-v33.so')
-        .replace_needed('libcodec2_hidl_plugin.so', 'libcodec2_hidl_plugin-v31.so')
-        .replace_needed('libcodec2_vndk.so', 'libcodec2_vndk-v31.so')
-        .replace_needed('libui.so', 'libui-v34.so')
-        .add_needed('libbase_shim.so'),
-
-    'vendor/lib64/libcodec2_hidl@1.1-v31.so': blob_fixup()
-        .replace_needed('libstagefright_bufferqueue_helper.so', 'libstagefright_bufferqueue_helper-v33.so')
-        .replace_needed('libcodec2_hidl@1.0.so', 'libcodec2_hidl@1.0-v31.so')
-        .replace_needed('libcodec2_hidl_plugin.so', 'libcodec2_hidl_plugin-v31.so')
-        .replace_needed('libcodec2_vndk.so', 'libcodec2_vndk-v31.so')
-        .replace_needed('libui.so', 'libui-v34.so')
-        .add_needed('libbase_shim.so'),
-
-    'vendor/lib64/libcodec2_hidl@1.2-v31.so': blob_fixup()
-        .replace_needed('libstagefright_bufferqueue_helper.so', 'libstagefright_bufferqueue_helper-v33.so')
-        .replace_needed('libcodec2_hidl@1.0.so', 'libcodec2_hidl@1.0-v31.so')
-        .replace_needed('libcodec2_hidl@1.1.so', 'libcodec2_hidl@1.1-v31.so')
-        .replace_needed('libcodec2_hidl_plugin.so', 'libcodec2_hidl_plugin-v31.so')
-        .replace_needed('libcodec2_vndk.so', 'libcodec2_vndk-v31.so')
-        .replace_needed('libui.so', 'libui-v34.so')
-        .add_needed('libbase_shim.so'),
-
-    ('vendor/lib64/libcodec2_hidl_plugin-v31.so',
-     'vendor/lib64/libsfplugin_ccodec_utils-v31.so'): blob_fixup()
-        .replace_needed('libcodec2_vndk.so', 'libcodec2_vndk-v31.so')
-        .replace_needed('libstagefright_foundation.so', 'libstagefright_foundation-v33.so'),
-
-    ('vendor/lib64/libcodec2_mtk_c2store.so',
-     'vendor/lib64/libcodec2_vpp_qt_plugin.so',
-     'vendor/lib64/libcodec2_vpp_rs_plugin.so'): blob_fixup()
-        .replace_needed('libcodec2_soft_common.so', 'libcodec2_soft_common-v31.so')
-        .replace_needed('libcodec2_vndk.so', 'libcodec2_vndk-v31.so')
-        .replace_needed('libsfplugin_ccodec_utils.so', 'libsfplugin_ccodec_utils-v31.so')
-        .replace_needed('libstagefright_foundation.so', 'libstagefright_foundation-v33.so')
-        .replace_needed('libui.so', 'libui-v34.so'),
-
-    ('vendor/lib64/libcodec2_soft_mtk_mp3dec.so',
-     'vendor/lib64/libcodec2_soft_mtk_alacdec.so',
-     'vendor/lib64/libcodec2_soft_mtk_apedec.so',
-     'vendor/lib64/libcodec2_soft_mtk_imaadpcmdec.so',
-     'vendor/lib64/libcodec2_soft_mtk_msadpcmdec.so'): blob_fixup()
-        .replace_needed('libcodec2_soft_common.so', 'libcodec2_soft_common-v31.so')
-        .replace_needed('libcodec2_vndk.so', 'libcodec2_vndk-v31.so')
-        .replace_needed('libstagefright_foundation.so', 'libstagefright_foundation-v33.so'),
-
-    'vendor/lib64/libcodec2_soft_common-v31.so': blob_fixup()
-        .replace_needed('libcodec2_vndk.so', 'libcodec2_vndk-v31.so')
-        .replace_needed('libsfplugin_ccodec_utils.so', 'libsfplugin_ccodec_utils-v31.so')
-        .replace_needed('libstagefright_foundation.so', 'libstagefright_foundation-v33.so')
-        .replace_needed('libui.so', 'libui-v34.so'),
-
-    'vendor/lib64/libcodec2_vndk-v31.so': blob_fixup()
-        .replace_needed('libstagefright_foundation.so', 'libstagefright_foundation-v33.so')
-        .replace_needed('libui.so', 'libui-v34.so'),
-
-    'vendor/lib/libvcodec_oal.so': blob_fixup()
-        .clear_symbol_version('__aeabi_memcpy')
-        .clear_symbol_version('__aeabi_memset')
-        .clear_symbol_version('__gnu_Unwind_Find_exidx'),
-
     ('vendor/lib/libstagefright_soft_ac4dec.so',
      'vendor/lib/libstagefright_soft_ddpdec.so',
      'vendor/lib/libstagefrightdolby.so',
      'vendor/lib64/hw/sensors.mt6893.so',
      'vendor/lib64/libdlbdsservice.so',
-     'vendor/lib64/libstagefright_bufferqueue_helper-v33.so',
      'vendor/lib64/libstagefright_soft_ac4dec.so',
      'vendor/lib64/libstagefright_soft_ddpdec.so',
      'vendor/lib64/libstagefrightdolby.so',
@@ -157,12 +86,16 @@ blob_fixups: blob_fixups_user_type = {
         .replace_needed('libsensorndkbridge.so', 'android.hardware.sensors@1.0-convert-shared.so'),
         
     ('vendor/lib64/libcodec2_mtk_vdec.so', 'vendor/lib64/libcodec2_mtk_venc.so'): blob_fixup()
-        .replace_needed('libcodec2_soft_common.so', 'libcodec2_soft_common-v31.so')
-        .replace_needed('libcodec2_vndk.so', 'libcodec2_vndk-v31.so')
-        .replace_needed('libsfplugin_ccodec_utils.so', 'libsfplugin_ccodec_utils-v31.so')
-        .replace_needed('libstagefright_foundation.so', 'libstagefright_foundation-v33.so')
-        .replace_needed('libui.so', 'libui-v34.so')
-        .replace_needed('libformatter.so', 'libformatter_mtk.so'),
+        .replace_needed('libdpframework.so', 'libdpframework-v35.so')
+        .replace_needed('libpqparamparser.so', 'libpqparamparser-v35.so'),
+
+    'vendor/lib64/libdpframework-v35.so': blob_fixup()
+        .replace_needed('libaiselector.so', 'libaiselector-v35.so'),
+
+    ('vendor/lib64/libpqhdrmetaparser.so',
+     'vendor/lib64/libpqparamparser-v35.so',
+     'vendor/lib64/libsdrparser.so'): blob_fixup()
+        .replace_needed('libmml.so', 'libmml-v35.so'),
 
 }  # fmt: skip
 
