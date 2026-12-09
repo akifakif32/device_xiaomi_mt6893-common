@@ -281,6 +281,10 @@ ro.vendor.sim_me_lock_mode=3
 telephony.active_modems.max_count=2
 telephony.lteOnCdmaDevice=1
 
+# SoC
+ro.soc.manufacturer=Mediatek
+ro.soc.model=MT6893
+
 # SurfaceFlinger
 debug.sf.enable_gl_backpressure=1
 debug.sf.enable_hwc_vds=0
