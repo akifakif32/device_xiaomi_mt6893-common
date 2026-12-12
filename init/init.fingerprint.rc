@@ -18,9 +18,6 @@ on boot
     chown system system /sys/bus/platform/devices/fingerprint/fingerdown_wait
     #chmod 0664 /sys/bus/platform/devices/fingerprint/fingerdown_wait
     chmod 0666 /dev/input/event2
-    # xiaomi fingerprint
-    chmod 0666 /dev/xiaomi-fp
-    chown system system /dev/xiaomi-fp
 
 on post-fs-data
     mkdir /data/vendor/misc 01771 system system
