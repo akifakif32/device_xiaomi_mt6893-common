@@ -58,24 +58,56 @@ BOARD_RAMDISK_OFFSET := 0x11088000
 
 BOARD_BOOT_HEADER_VERSION := 2
 BOARD_INCLUDE_DTB_IN_BOOTIMG := true
+BOARD_INCLUDE_RECOVERY_DTBO := true
 BOARD_KERNEL_IMAGE_NAME := Image.gz
+BOARD_KERNEL_SEPARATED_DTBO := true
 BOARD_RAMDISK_USE_LZ4 := true
 
 BOARD_KERNEL_CMDLINE := bootopt=64S3,32N2,64N2
 BOARD_KERNEL_CMDLINE += androidboot.serialconsole=0
+BOARD_KERNEL_CMDLINE += android_arch_task_struct_size=512
 
 BOARD_MKBOOTIMG_ARGS := --header_version $(BOARD_BOOT_HEADER_VERSION)
 BOARD_MKBOOTIMG_ARGS += --ramdisk_offset $(BOARD_RAMDISK_OFFSET)
 BOARD_MKBOOTIMG_ARGS += --tags_offset $(BOARD_KERNEL_TAGS_OFFSET)
 BOARD_MKBOOTIMG_ARGS += --dtb_offset $(BOARD_DTB_OFFSET)
 
-TARGET_KERNEL_CLANG_VERSION := r416183b
-TARGET_KERNEL_CLANG_PATH := $(abspath .)/prebuilts/clang/kernel/$(HOST_PREBUILT_TAG)/clang-$(TARGET_KERNEL_CLANG_VERSION)
-TARGET_KERNEL_ADDITIONAL_FLAGS += CROSS_COMPILE=$(abspath .)/prebuilts/gcc/linux-x86/aarch64/aarch64-linux-android-4.9/bin/aarch64-linux-android-
-TARGET_KERNEL_ADDITIONAL_FLAGS += CROSS_COMPILE_ARM32=$(abspath .)/prebuilts/gcc/linux-x86/arm/arm-linux-androideabi-4.9/bin/arm-linux-androidkernel-
-
+TARGET_KERNEL_CLANG_VERSION := r547379
 TARGET_KERNEL_SOURCE := kernel/xiaomi/mt6893
-TARGET_KERNEL_CONFIG := $(PRODUCT_DEVICE)_defconfig
+TARGET_KERNEL_CONFIG := gki_defconfig
+TARGET_KERNEL_CONFIG_EXT := \
+    $(TARGET_KERNEL_SOURCE)-device-modules/kernel/configs/mgk_64_k612.config \
+    $(TARGET_KERNEL_SOURCE)-device-modules/kernel/configs/mt6893_overlay.config \
+    $(TARGET_KERNEL_SOURCE)/arch/arm64/configs/vendor/$(PRODUCT_DEVICE).config
+TARGET_KERNEL_KCONFIG_EXT_PREFIX := $(TARGET_KERNEL_SOURCE)-device-modules
+TARGET_KERNEL_DTB := \
+    mediatek/mt6893.dtb \
+    mediatek/$(PRODUCT_DEVICE).dtbo
+
+TARGET_KERNEL_EXT_MODULE_ROOT := $(TARGET_KERNEL_SOURCE)-modules
+TARGET_KERNEL_EXT_MODULES := \
+    connectivity/conninfra \
+    connectivity/connfem \
+    connectivity/wlan/adaptor/wlan_page_pool \
+    connectivity/wlan/adaptor/build/connac2x \
+    connectivity/wlan/core/gen4m/build/connac2x/6893 \
+    connectivity/bt/mt66xx/6893 \
+    connectivity/gps/data_link/plat/v010 \
+    connectivity/gps/gps_pwr \
+    gpu
+
+TARGET_KERNEL_ADDITIONAL_FLAGS += \
+    DEVCIE_MODULES_INCLUDE=-I$(abspath $(TARGET_KERNEL_SOURCE)-device-modules)/include \
+    DEVICE_MODULES_PATH=$(abspath $(TARGET_KERNEL_SOURCE)-device-modules) \
+    DEVICE_MODULES_REL_DIR=../$(notdir $(TARGET_KERNEL_SOURCE))-device-modules \
+    KBUILD_CONNFEM_ENABLED=yes \
+    LOCAL_MTK_GPU_VERSION=mali_avalon_r49p1_mt6893 \
+    MTK_PLATFORM_VERSION=mt6893
+
+BOARD_VENDOR_RAMDISK_KERNEL_MODULES_LOAD := $(strip $(shell cat $(COMMON_PATH)/vendor_ramdisk.modules.load))
+BOARD_RECOVERY_KERNEL_MODULES_LOAD := $(strip $(shell cat $(COMMON_PATH)/vendor_ramdisk.modules.load.recovery))
+BOOT_KERNEL_MODULES := $(BOARD_VENDOR_RAMDISK_KERNEL_MODULES_LOAD)
+RECOVERY_KERNEL_MODULES := $(BOARD_RECOVERY_KERNEL_MODULES_LOAD)
 
 # Partitions
 BOARD_FLASH_BLOCK_SIZE := 131072 # (BOARD_KERNEL_PAGESIZE * 64)
