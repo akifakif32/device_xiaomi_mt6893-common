@@ -4,7 +4,7 @@ type em_at, domain, coredomain;
 type em_at_exec, system_file_type, exec_type, file_type;
 
 # Marks that an Iranian SIM was seen / a slot was configured.
-type em_at_prop, property_type, system_internal_prop;
+system_internal_prop(em_at_prop)
 
 init_daemon_domain(em_at)
 hwbinder_use(em_at)
