@@ -1,1 +1,2 @@
 persist.sys.em_at.    u:object_r:em_at_prop:s0
+ro.product.marketname    u:object_r:build_prop:s0 exact string
