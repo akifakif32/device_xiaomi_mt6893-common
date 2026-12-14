@@ -1,4 +1,11 @@
 # Camera
+persist.camera.aiasd.isovalue               u:object_r:vendor_mtk_camera_prop:s0
+persist.camera.capture.burst.hdrdump        u:object_r:vendor_mtk_camera_prop:s0
+persist.camera.capture.hdr.dump             u:object_r:vendor_mtk_camera_prop:s0
+persist.camera.capture.mihdr.stamp          u:object_r:vendor_mtk_camera_prop:s0
+persist.camera.fpc.debugsetting             u:object_r:vendor_mtk_camera_prop:s0
+persist.camera.hdr.checkerdump              u:object_r:vendor_mtk_camera_prop:s0
+persist.camera.mitracker.face               u:object_r:vendor_mtk_camera_prop:s0
 persist.vendor.camera.                      u:object_r:vendor_mtk_camera_prop:s0
 vendor.camera.                              u:object_r:vendor_mtk_camera_prop:s0
 
