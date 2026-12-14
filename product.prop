@@ -5,3 +5,6 @@ persist.dbg.wfc_avail_ovr=1
 
 # Audio (Dolby)
 ro.vendor.audio.dolby.dax.support=true
+
+# Telephony
+ro.telephony.sim.count=2
