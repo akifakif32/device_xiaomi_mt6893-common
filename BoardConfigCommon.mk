@@ -71,6 +71,11 @@ BOARD_MKBOOTIMG_ARGS := --header_version $(BOARD_BOOT_HEADER_VERSION)
 BOARD_MKBOOTIMG_ARGS += --ramdisk_offset $(BOARD_RAMDISK_OFFSET)
 BOARD_MKBOOTIMG_ARGS += --tags_offset $(BOARD_KERNEL_TAGS_OFFSET)
 BOARD_MKBOOTIMG_ARGS += --dtb_offset $(BOARD_DTB_OFFSET)
+# releasetools packs the recovery DTBO only into a "recovery" image, so the
+# recovery-as-boot boot.img of the update package would lose it. LK then
+# applies the stock dtbo partition instead, which fails on this kernel.
+# This is BOARD_PREBUILT_DTBOIMAGE, which is only set after this file is read.
+BOARD_MKBOOTIMG_ARGS += --recovery_dtbo $(PRODUCT_OUT)/obj/DTBO_OBJ/arch/arm64/boot/dtbo.img
 
 TARGET_KERNEL_CLANG_VERSION := r547379
 TARGET_KERNEL_SOURCE := kernel/xiaomi/mt6893
