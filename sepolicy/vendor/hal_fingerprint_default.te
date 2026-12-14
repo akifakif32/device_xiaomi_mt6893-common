@@ -7,3 +7,5 @@ rw_dir_file(hal_fingerprint_default, sysfs_wakeup)
 rw_dir_file(hal_fingerprint_default, vendor_fingerprint_sysfs)
 
 set_prop(hal_fingerprint_default, vendor_fingerprint_prop)
+
+dontaudit init hal_fingerprint_default:process ptrace;
