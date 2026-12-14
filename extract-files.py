@@ -52,6 +52,10 @@ blob_fixups: blob_fixups_user_type = {
     'vendor/etc/vintf/manifest/manifest_media_c2_V1_2_default.xml': blob_fixup()
         .regex_replace('1.1', '1.2'),
 
+    ('vendor/etc/init/vendor.xiaomi.hardware.mtdservice@1.2-iseeservice.rc',
+     'vendor/etc/init/vendor.xiaomi.hardware.mtdservice@1.2-miteeservice.rc'): blob_fixup()
+        .regex_replace('group system keystore drmrpc', 'group system keystore drmrpc mediadrm'),
+
     ('vendor/bin/hw/android.hardware.gnss-service.mediatek', 'vendor/lib64/hw/android.hardware.gnss-impl-mediatek.so'): blob_fixup()
         .replace_needed('android.hardware.gnss-V1-ndk_platform.so', 'android.hardware.gnss-V1-ndk.so'),
 
