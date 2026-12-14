@@ -1,2 +1,3 @@
 dontaudit mediacodeclist_generator vendor_default_prop:file { read };
 dontaudit mediaserver vendor_default_prop:file { read };
+dontaudit mediaswcodec misctrl_prop:file { read };
