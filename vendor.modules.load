@@ -65,8 +65,13 @@ cpufreq_sugov_ext.ko
 mtk_ioctl_powerhal.ko
 powerhal_cpu_ctrl.ko
 scheduler.ko
+uload_ind.ko
+load_track.ko
 mtk_cpu_power_throttling.ko
 mtk_core_ctl.ko
+mtk_perf_ioctl.ko
+touch_boost.ko
+mtk_ioctl_touch_boost.ko
 ccci_ccif.ko
 ccci_dpmaif.ko
 ccci_fsm_scp.ko
@@ -90,6 +95,7 @@ mtk-pwm.ko
 irtx_legacy.ko
 mtk_cm_mgr_legacy_v1.ko
 mtk_cm_mgr_mt6893.ko
+mtk_fpsgo.ko
 gz_trusty_mod.ko
 gz_irq_mod.ko
 gz_virtio_mod.ko
