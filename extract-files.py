@@ -56,6 +56,10 @@ blob_fixups: blob_fixups_user_type = {
      'vendor/etc/init/vendor.xiaomi.hardware.mtdservice@1.2-miteeservice.rc'): blob_fixup()
         .regex_replace('group system keystore drmrpc', 'group system keystore drmrpc mediadrm'),
 
+    'vendor/etc/init/android.hardware.neuralnetworks@1.3-service-mtk-neuron.rc': blob_fixup()
+        .regex_replace('on property:ro.vendor.mtk_nn_baseline_support=1',
+                       'on boot && property:ro.vendor.mtk_nn_baseline_support=1'),
+
     ('vendor/bin/hw/android.hardware.gnss-service.mediatek', 'vendor/lib64/hw/android.hardware.gnss-impl-mediatek.so'): blob_fixup()
         .replace_needed('android.hardware.gnss-V1-ndk_platform.so', 'android.hardware.gnss-V1-ndk.so'),
 
