@@ -25,6 +25,10 @@ on init
 
     mkdir /mnt/cd-rom 0000 system system
 
+    # The 4.14 UFS driver renamed its host to bootdevice, and the vendor
+    # blobs and this file still use /dev/block/platform/bootdevice/by-name.
+    symlink /dev/block/platform/soc/11270000.ufshci /dev/block/platform/bootdevice
+
     # add this link for cust mount
     symlink /dev/block/platform/bootdevice /dev/block/bootdevice
 
