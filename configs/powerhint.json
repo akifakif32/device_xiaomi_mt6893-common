@@ -217,6 +217,30 @@
       "ResetOnInit": true
     },
     {
+      "Name": "GpuMinFreq",
+      "Path": "/sys/kernel/ged/hal/custom_boost_gpu_freq",
+      "Values": [
+        "0",
+        "10",
+        "20",
+        "40"
+      ],
+      "DefaultIndex": 3,
+      "ResetOnInit": true
+    },
+    {
+      "Name": "GpuBaseDvfsMargin",
+      "Path": "/sys/kernel/ged/hal/timer_base_dvfs_margin",
+      "Values": [
+        "57",
+        "53",
+        "50",
+        "30"
+      ],
+      "DefaultIndex": 3,
+      "ResetOnInit": true
+    },
+    {
       "Name": "DRAMOppMin",
       "Path": "/sys/class/devfreq/mtk-dvfsrc-devfreq/min_freq",
       "Values": [
@@ -546,6 +570,18 @@
     {
       "PowerHint": "INTERACTION",
       "Node": "GPUBlockBoost",
+      "Duration": 1000,
+      "Value": "50"
+    },
+    {
+      "PowerHint": "INTERACTION",
+      "Node": "GpuMinFreq",
+      "Duration": 1000,
+      "Value": "20"
+    },
+    {
+      "PowerHint": "INTERACTION",
+      "Node": "GpuBaseDvfsMargin",
       "Duration": 1000,
       "Value": "50"
     },
