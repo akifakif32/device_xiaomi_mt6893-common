@@ -89,6 +89,7 @@ genfscon sysfs /devices/platform/soc/11010000.spi1/spi_master/spi1/spi1.0/wakeup
 genfscon sysfs /devices/platform/soc/1101d000.spi6/spi_master/spi6/spi6.0/wakeup                        u:object_r:sysfs_wakeup:s0
 genfscon sysfs /devices/platform/soc/11201000.usb0/11200000.xhci0/wakeup                                u:object_r:sysfs_wakeup:s0
 genfscon sysfs /devices/platform/soc/1400e000.dsi/wakeup                                                u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/soc/18000000.consys/wakeup                                             u:object_r:sysfs_wakeup:s0
 genfscon sysfs /devices/platform/usbpd_pm/wakeup                                                        u:object_r:sysfs_wakeup:s0
 genfscon sysfs /devices/platform/soc/14800000.dp_tx/extcon                                              u:object_r:sysfs_extcon:s0
 genfscon sysfs /devices/platform/soc/11010000.spi1/spi_master/spi1/spi1.0/authen_fd                     u:object_r:vendor_fingerprint_sysfs:s0
