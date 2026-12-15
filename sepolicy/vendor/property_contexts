@@ -1,4 +1,5 @@
 # Camera
+persist.camera.LEUELCPPLO                   u:object_r:vendor_mtk_camera_prop:s0
 persist.camera.aiasd.isovalue               u:object_r:vendor_mtk_camera_prop:s0
 persist.camera.capture.burst.hdrdump        u:object_r:vendor_mtk_camera_prop:s0
 persist.camera.capture.hdr.dump             u:object_r:vendor_mtk_camera_prop:s0

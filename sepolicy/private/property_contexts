@@ -1,4 +1,5 @@
 debuglog.drv    u:object_r:debug_prop:s0
+jpeg.exif.icc.profile    u:object_r:debug_prop:s0
 persist.al.ldc.log    u:object_r:debug_prop:s0
 persist.sys.em_at.    u:object_r:em_at_prop:s0
 ro.charger_mode_autoboot    u:object_r:charger_config_prop:s0 exact bool
