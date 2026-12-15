@@ -627,5 +627,31 @@
       "Duration": 2000,
       "Value": "100"
     }
+  ],
+  "AdpfConfig": [
+    {
+      "Name": "ADPF_DEFAULT",
+      "PID_On": true,
+      "PID_Po": 3.5,
+      "PID_Pu": 1.0,
+      "PID_I": 0.001,
+      "PID_I_Init": 50,
+      "PID_I_High": 150,
+      "PID_I_Low": -10,
+      "PID_Do": 250.0,
+      "PID_Du": 0.0,
+      "UclampMin_On": true,
+      "UclampMin_Init": 128,
+      "UclampMin_High": 480,
+      "UclampMin_Low": 0,
+      "UclampMin_LoadUp": 300,
+      "UclampMin_LoadReset": 128,
+      "SamplingWindow_P": 1,
+      "SamplingWindow_I": 10,
+      "SamplingWindow_D": 1,
+      "StaleTimeFactor": 5.0,
+      "ReportingRateLimitNs": 8333333,
+      "TargetTimeFactor": 1.0
+    }
   ]
 }
