@@ -103,9 +103,25 @@ blob_fixups: blob_fixups_user_type = {
     'vendor/bin/hw/android.hardware.media.c2-mediatek': blob_fixup()
         .binary_regex_replace(b'\x00\x22\x80\x52\x44\x03\x00\x94', b'\x00\x24\x80\x52\x44\x03\x00\x94'),
 
-    ('vendor/lib64/libcodec2_mtk_vdec.so', 'vendor/lib64/libcodec2_mtk_venc.so'): blob_fixup()
+    'vendor/lib64/libcodec2_mtk_vdec.so': blob_fixup()
         .replace_needed('libdpframework.so', 'libdpframework-v35.so')
         .replace_needed('libpqparamparser.so', 'libpqparamparser-v35.so'),
+
+    # LayeringSetter refuses any temporal layering with B-layers, which is what
+    # StagefrightRecorder asks for in slow motion (android.generic.2+2), and
+    # leaves the stream unlayered; clear bLayerCount like the AOSP encoders do.
+    'vendor/lib64/libcodec2_mtk_venc.so': blob_fixup()
+        .replace_needed('libdpframework.so', 'libdpframework-v35.so')
+        .replace_needed('libpqparamparser.so', 'libpqparamparser-v35.so')
+        .binary_regex_replace(b'\x03\x09\x40\xb9\x7f\x18\x00\x71\xc8\x02\x00\x54\x09\x0d\x40\xb9\x89\x02\x00\x35',
+                              b'\x03\x09\x40\xb9\x7f\x18\x00\x71\xc8\x02\x00\x54\x1f\x0d\x00\xb9\x1f\x20\x03\xd5'),
+
+    # Maps the non-reference P frequency 1, 2 and 3 to a reference P distance of
+    # 2, 3 and 4, which caps the base layer of a 240 fps recording at 60 fps;
+    # make it 2, 4 and 8 so that its four temporal layers can be expressed.
+    'vendor/lib/libvcodec_utility_v3a.so': blob_fixup()
+        .binary_regex_replace(b'\xd1\xf8\x60\x3e\x03\\+\x14\xd8\x03\x21\x04\x22\xdf\xe8\x03\xf0',
+                              b'\xd1\xf8\x60\x3e\x03\x2b\x14\xd8\x04\x21\x08\x22\xdf\xe8\x03\xf0'),
 
     'vendor/lib64/libdpframework-v35.so': blob_fixup()
         .replace_needed('libaiselector.so', 'libaiselector-v35.so'),
