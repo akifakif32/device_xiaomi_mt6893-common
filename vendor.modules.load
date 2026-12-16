@@ -122,6 +122,8 @@ camera_isp.ko
 ccu_isp6s.ko
 imgsensor_isp6s.ko
 camera_eeprom.ko
+mainaf.ko
+main2af.ko
 flashlight.ko
 v4l2-flash-led-class.ko
 leds-mt6360.ko
