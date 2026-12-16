@@ -354,7 +354,7 @@ vendor/lib64/libvpu.so
 vendor/etc/vintf/manifest/manifest_media_c2_V1_1_default.xml:vendor/etc/vintf/manifest/manifest_media_c2_V1_2_default.xml
 
 # Media - from lyriq_g-user 15 V1TLS35.73-60-3-16
-vendor/bin/hw/android.hardware.media.c2-mediatek|1636334d329b9a70d4764012b586492b4ea8a1df
+vendor/bin/hw/android.hardware.media.c2-mediatek|1636334d329b9a70d4764012b586492b4ea8a1df|b934c026b9755999a452d9d371a586f551113844
 vendor/bin/v3avpud|8e2d243e850be45dc0be678264a8182a036b8024
 vendor/etc/init/android.hardware.media.c2-mediatek.rc|1ffe1a49a2c75669610e620b3c380f27db5f739a
 vendor/etc/init/v3avpud.rc|d2491fc3d9ced134b8a79dac47c1ee50d04ad892

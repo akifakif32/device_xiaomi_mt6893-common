@@ -98,6 +98,11 @@ blob_fixups: blob_fixups_user_type = {
         .replace_needed('libmnl.so', 'libmnl_mtk.so')
         .replace_needed('libsensorndkbridge.so', 'android.hardware.sensors@1.0-convert-shared.so'),
         
+    # Allocates utils::ComponentStore with its Android 15 size, 0x110 bytes; the
+    # libcodec2_hidl@1.2 built here constructs 0x120 with its RefBase at 0x110.
+    'vendor/bin/hw/android.hardware.media.c2-mediatek': blob_fixup()
+        .binary_regex_replace(b'\x00\x22\x80\x52\x44\x03\x00\x94', b'\x00\x24\x80\x52\x44\x03\x00\x94'),
+
     ('vendor/lib64/libcodec2_mtk_vdec.so', 'vendor/lib64/libcodec2_mtk_venc.so'): blob_fixup()
         .replace_needed('libdpframework.so', 'libdpframework-v35.so')
         .replace_needed('libpqparamparser.so', 'libpqparamparser-v35.so'),
