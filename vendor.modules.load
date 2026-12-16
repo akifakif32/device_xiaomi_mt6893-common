@@ -134,6 +134,7 @@ camera_fdvt_isp51.ko
 mtk_jpeg.ko
 camera_dip_isp6s.ko
 camera_wpe_isp6s.ko
+camera_dpe_isp60.ko
 mtk_apu_power_throttling.ko
 mtk-dvfsrc-helper.ko
 apu_top.ko
