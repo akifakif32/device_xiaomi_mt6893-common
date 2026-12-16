@@ -188,6 +188,7 @@ $(call inherit-product, hardware/mediatek/overlay/mssi.mk)
 PRODUCT_PACKAGES += \
     CarrierConfigOverlayMT6893 \
     FrameworksResOverlayMT6893 \
+    NcmTetheringOverlay \
     SettingsOverlayMT6893 \
     SystemUIResOverlayMT6893
 
