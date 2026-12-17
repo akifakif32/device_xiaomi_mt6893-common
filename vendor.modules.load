@@ -47,6 +47,8 @@ scp.ko
 nanohub.ko
 elliptic_driver.ko
 snd-soc-mtk-scp-ultra.ko
+mtk-vow.ko
+mtk-scp-vow.ko
 snd-soc-mt6885-afe.ko
 nvmem-mt635x-efuse.ko
 mt6359p-accdet.ko
