@@ -7,6 +7,9 @@ allow mtk_hal_camera proc_stat:file r_file_perms;
 allow mtk_hal_camera vendor_camera_data_file:dir rw_dir_perms;
 allow mtk_hal_camera vendor_camera_data_file:file create_file_perms;
 
+# The object tracker reaches its OpenCL kernel cache in /data through a symlink in /vendor/etc/camera
+allow mtk_hal_camera vendor_configs_file:lnk_file read;
+
 hal_client_domain(mtk_hal_camera, hal_mtk_mmagent)
 
 dontaudit mtk_hal_camera shell_data_file:dir search;
