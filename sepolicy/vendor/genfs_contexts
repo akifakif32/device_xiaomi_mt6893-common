@@ -32,6 +32,9 @@ genfscon sysfs /devices/platform/mt_charger/power_supply/main                   
 genfscon sysfs /devices/platform/mt_charger/power_supply/usb                                     u:object_r:sysfs_power_supply:s0
 genfscon sysfs /devices/platform/pd_adapter/Charging_Adapter/pd_adapter                          u:object_r:sysfs_power_supply:s0
 
+# Thermal
+genfscon sysfs /devices/platform/soc/1400e000.dsi/1400e000.dsi.0/thermal_hbm_disabled            u:object_r:sysfs_therm:s0
+
 # Touchscreen
 genfscon sysfs /devices/virtual/touch/touch_dev/bump_sample_rate                                 u:object_r:vendor_sysfs_touch:s0
 
