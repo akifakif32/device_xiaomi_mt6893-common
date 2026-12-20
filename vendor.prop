@@ -284,7 +284,6 @@ ro.soc.manufacturer=Mediatek
 ro.soc.model=MT6893
 
 # SurfaceFlinger
-debug.renderengine.backend=skiavkthreaded
 debug.sf.enable_gl_backpressure=1
 debug.sf.enable_hwc_vds=0
 debug.sf.high_fps_early_gl_phase_offset_ns=-12666667
