@@ -1,5 +1,6 @@
 # Display
 genfscon sysfs /devices/platform/14116000.dispsys_config/idle_state                              u:object_r:vendor_sysfs_display:s0
+genfscon sysfs /devices/platform/soc/14116000.dispsys_config/drm/card0/card0-DSI-1/disp_param    u:object_r:sysfs_livedisplay_tuneable:s0
 genfscon sysfs /devices/virtual/mi_display/disp_feature/dc_status                                u:object_r:vendor_sysfs_display:s0
 genfscon sysfs /devices/virtual/mi_display/disp_feature/dynamic_fps                              u:object_r:vendor_sysfs_display:s0
 genfscon sysfs /devices/virtual/mi_display/disp_feature/panel_info                               u:object_r:vendor_sysfs_display:s0

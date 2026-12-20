@@ -15,6 +15,9 @@
 /data/vendor/fpdump(/.*)?                                                                              u:object_r:fingerprint_vendor_data_file:s0
 /data/vendor/gf_data(/.*)?                                                                             u:object_r:fingerprint_vendor_data_file:s0
 
+# LiveDisplay
+/(vendor|system/vendor)/bin/hw/vendor\.lineage\.livedisplay-service\.mt6893                            u:object_r:hal_lineage_livedisplay_sysfs_exec:s0
+
 # Mfido
 /(vendor|system/vendor)/bin/fidoca_isee                                                                u:object_r:hal_mfidoca_default_exec:s0
 /(vendor|system/vendor)/bin/fidoca_mitee                                                               u:object_r:hal_mfidoca_default_exec:s0
