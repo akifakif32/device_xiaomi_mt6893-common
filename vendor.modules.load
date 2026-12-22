@@ -51,6 +51,7 @@ mtk-vow.ko
 mtk-scp-vow.ko
 snd-soc-mt6885-afe.ko
 nvmem-mt635x-efuse.ko
+et7480.ko
 mt6359p-accdet.ko
 snd-soc-mt6359.ko
 mtk-sp-spk-amp.ko
