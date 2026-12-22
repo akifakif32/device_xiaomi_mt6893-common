@@ -36,6 +36,10 @@ on init
     write /proc/sys/net/core/wmem_max 8388608
     write /proc/sys/net/core/rmem_max 8388608
 
+# keep the queues short during uploads
+    write /proc/sys/net/core/default_qdisc fq_codel
+    write /proc/sys/net/ipv4/tcp_congestion_control bbr
+
 on late-init
 # enable rcu_expedited
     write /sys/kernel/rcu_expedited 1
