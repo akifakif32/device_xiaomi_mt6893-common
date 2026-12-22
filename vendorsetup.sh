@@ -35,6 +35,7 @@ apply_patch "frameworks/base" "../../$PATCH_DIR/frameworks/base/0001-SystemUI-Re
 apply_patch "frameworks/base" "../../$PATCH_DIR/frameworks/base/0002-SystemUI-Pick-the-variable-date-format-once-per-layo.patch"
 apply_patch "frameworks/base" "../../$PATCH_DIR/frameworks/base/0003-SystemUI-Apply-the-shade-header-insets-again-once-it.patch"
 apply_patch "frameworks/base" "../../$PATCH_DIR/frameworks/base/0004-SystemUI-Pause-the-falsing-proximity-sensor-during-a.patch"
+apply_patch "frameworks/base" "../../$PATCH_DIR/frameworks/base/0005-SystemUI-Keep-the-scrims-black-in-the-doze-states.patch"
 apply_patch "frameworks/opt/telephony" "../../../$PATCH_DIR/Mediatek/frameworks/opt/telephony/0001-ServiceStateTracker-Report-NR-as-the-voice-network-i.patch"
 apply_patch "hardware/mediatek" "../../$PATCH_DIR/Mediatek/hardware/mediatek/0001-InCallService-Scale-the-call-volume-to-the-gain-leve.patch"
 apply_patch "packages/apps/DeviceDiagnostics" "../../../$PATCH_DIR/packages/apps/DeviceDiagnostics/0001-DeviceDiagnostics-Don-t-call-the-storage-lifetime-ba.patch"
