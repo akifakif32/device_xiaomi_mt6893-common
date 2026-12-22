@@ -3,6 +3,9 @@ on early-init
     write /proc/sys/kernel/sched_pelt_multiplier 4
 
 on init
+    # 64 KB pages for anonymous memory
+    write /sys/kernel/mm/transparent_hugepage/hugepages-64kB/enabled always
+
     # update cpus for cpuset cgroup
     write /dev/cpuset/background/cpus 0-1
     write /dev/cpuset/camera-daemon/cpus 0-7
