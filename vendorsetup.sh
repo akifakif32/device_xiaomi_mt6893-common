@@ -42,6 +42,7 @@ apply_patch "frameworks/base" "../../$PATCH_DIR/frameworks/base/0008-DisplayMode
 apply_patch "frameworks/base" "../../$PATCH_DIR/frameworks/base/0010-Looper-Look-for-an-interrupt-before-asking-for-the-c.patch"
 apply_patch "frameworks/base" "../../$PATCH_DIR/frameworks/base/0011-boot-Compile-the-frame-input-and-binder-paths-ahead-.patch"
 apply_patch "frameworks/base" "../../$PATCH_DIR/frameworks/base/0012-wm-Remove-the-back-preview-picture-when-SystemUI-die.patch"
+apply_patch "frameworks/base" "../../$PATCH_DIR/frameworks/base/0013-PowerManagerService-Send-the-interaction-boost-on-to.patch"
 apply_patch "frameworks/base" "../../$PATCH_DIR/frameworks/base/0014-SystemUI-Open-the-shade-for-swipes-that-begin-just-b.patch"
 apply_patch "frameworks/base" "../../$PATCH_DIR/frameworks/base/0015-SystemUI-Remove-the-blur-together-with-the-dim-when-.patch"
 apply_patch "frameworks/opt/telephony" "../../../$PATCH_DIR/Mediatek/frameworks/opt/telephony/0001-ServiceStateTracker-Report-NR-as-the-voice-network-i.patch"
